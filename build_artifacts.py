@@ -15,6 +15,7 @@ import zipapp
 from pathlib import Path
 
 from common import format_command, read_text_file
+from third_party_notices import NOTICES_FILE, write_notices
 
 APP_NAME = "prep-my-server"
 DEFAULT_VERSION = "0.1.0"
@@ -200,6 +201,10 @@ def build_pyinstaller(*, output_dir: Path, runtime_tmpdir: str) -> Path:
             build_args.extend(["--runtime-tmpdir", runtime_tmpdir])
 
         pyinstaller_main.run(build_args)
+        write_notices(
+            analysis_toc=temp_path / "build" / APP_NAME / "Analysis-00.toc",
+            output_path=output_dir / NOTICES_FILE,
+        )
 
     output_path = output_dir / APP_NAME
     if not output_path.exists():

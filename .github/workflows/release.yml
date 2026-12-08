@@ -91,6 +91,7 @@ jobs:
         run: |
           "${{ steps.linux_asset.outputs.path }}" --help >/dev/null
           file "${{ steps.linux_asset.outputs.path }}"
+          grep -q '^## PyInstaller ' dist/THIRD_PARTY_NOTICES.md
 
       - name: 🧾 Verify Debian package metadata
         run: |
@@ -104,6 +105,7 @@ jobs:
           path: |
             dist/prep-my-server.pyz
             ${{ steps.linux_asset.outputs.path }}
+            dist/THIRD_PARTY_NOTICES.md
             ${{ steps.deb_asset.outputs.path }}
           retention-days: 14
 
